@@ -1,50 +1,73 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function isRoomHost(roomId) {
-      return signedIn() && get(/databases/$(database)/documents/rooms/$(roomId)).data.hostUid == request.auth.uid;
+    function signedIn() {
+      return request.auth != null;
     }
+
+    function isRoomHost(roomId) {
+      return signedIn()
+        && get(/databases/$(database)/documents/rooms/$(roomId)).data.hostUid == request.auth.uid;
+    }
+
     function isRoomMember(roomId) {
-      return signedIn() && exists(/databases/$(database)/documents/rooms/$(roomId)/members/$(request.auth.uid));
+      return signedIn()
+        && exists(/databases/$(database)/documents/rooms/$(roomId)/members/$(request.auth.uid));
     }
 
     match /profiles/{uid} {
-      allow read: if signedIn() && request.auth.uid == uid;
-      allow create: if signedIn() && request.auth.uid == uid;
-      allow update: if signedIn() && request.auth.uid == uid;
+      allow read, create, update: if signedIn() && request.auth.uid == uid;
       allow delete: if false;
     }
 
     match /rooms/{roomId} {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.hostUid == request.auth.uid;
-      allow update: if signedIn() && resource.data.hostUid == request.auth.uid;
-      allow delete: if signedIn() && resource.data.hostUid == request.auth.uid;
+      allow update, delete: if isRoomHost(roomId);
 
       match /members/{uid} {
-        allow read: if signedIn() && (request.auth.uid == uid || isRoomMember(roomId));
-        allow create: if signedIn() && (request.auth.uid == uid || (isRoomHost(roomId) && request.resource.data.isCPU == true));
-        allow update: if signedIn() && (request.auth.uid == uid || (isRoomHost(roomId) && resource.data.isCPU == true && request.resource.data.isCPU == true));
-        allow delete: if signedIn() && (request.auth.uid == uid || (isRoomHost(roomId) && resource.data.isCPU == true));
+        // Room members can see the complete participant list; the host can also
+        // read it while managing the lobby.
+        allow read: if signedIn()
+          && (request.auth.uid == uid || isRoomMember(roomId) || isRoomHost(roomId));
+
+        // A user may create their own participant document. Only the room host
+        // may create CPU documents, and the document ID must match its uid.
+        allow create: if signedIn() && (
+          (request.auth.uid == uid && request.resource.data.uid == uid)
+          || (isRoomHost(roomId)
+              && request.resource.data.isCPU == true
+              && request.resource.data.uid == uid)
+        );
+
+        allow update: if signedIn() && (
+          (request.auth.uid == uid && resource.data.uid == uid)
+          || (isRoomHost(roomId)
+              && resource.data.isCPU == true
+              && request.resource.data.isCPU == true
+              && request.resource.data.uid == uid)
+        );
+
+        allow delete: if signedIn() && (
+          request.auth.uid == uid
+          || (isRoomHost(roomId) && resource.data.isCPU == true)
+        );
       }
 
-      // Private cards: each player can read only their own document.
-      // In this prototype the host writes and therefore knows the assigned cards.
       match /secrets/{uid} {
         allow read: if signedIn() && request.auth.uid == uid;
-        allow create, update: if isRoomHost(roomId);
-        allow delete: if isRoomHost(roomId);
+        allow create, update, delete: if isRoomHost(roomId);
       }
 
       match /game/{gameDoc} {
         allow read: if signedIn() && isRoomMember(roomId);
-        allow create, update: if isRoomHost(roomId);
-        allow delete: if isRoomHost(roomId);
+        allow create, update, delete: if isRoomHost(roomId);
 
         match /votes/{uid} {
           allow read: if signedIn() && isRoomMember(roomId);
-          allow create, update: if signedIn() && request.auth.uid == uid && isRoomMember(roomId);
+          allow create, update: if signedIn()
+            && request.auth.uid == uid
+            && isRoomMember(roomId);
           allow delete: if isRoomHost(roomId);
         }
       }
