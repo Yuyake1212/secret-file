@@ -24,9 +24,9 @@ service cloud.firestore {
 
       match /members/{uid} {
         allow read: if signedIn() && (request.auth.uid == uid || isRoomMember(roomId));
-        allow create: if signedIn() && request.auth.uid == uid;
-        allow update: if signedIn() && request.auth.uid == uid;
-        allow delete: if signedIn() && (request.auth.uid == uid || isRoomHost(roomId));
+        allow create: if signedIn() && (request.auth.uid == uid || (isRoomHost(roomId) && request.resource.data.isCPU == true));
+        allow update: if signedIn() && (request.auth.uid == uid || (isRoomHost(roomId) && resource.data.isCPU == true && request.resource.data.isCPU == true));
+        allow delete: if signedIn() && (request.auth.uid == uid || (isRoomHost(roomId) && resource.data.isCPU == true));
       }
 
       // Private cards: each player can read only their own document.
