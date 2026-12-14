@@ -51,7 +51,7 @@ exports.touchRoomOnAdminChange = onDocumentWritten(
 // does NOT remove its members, secrets, game data, votes, or admin subcollections.
 exports.deleteInactiveRooms = onSchedule(
   {
-    schedule: "every 24 hours",
+    schedule: "every 60 minutes",
     timeZone: "Asia/Tokyo",
     region: REGION,
     timeoutSeconds: 540,
