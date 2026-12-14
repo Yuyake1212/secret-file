@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <title>SECRET FILE — Trust no one.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <main id="authView" class="auth-layout">
+    <section class="auth-hero">
+      <div class="brand"><span class="brand-mark">S</span><span>SECRET<span class="brand-muted"> FILE</span></span></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> CLASSIFIED INVESTIGATION NETWORK</div>
+        <h1>TRUST<br><em>NO ONE.</em></h1>
+        <p>真実にたどり着くには、全員の情報が必要だ。<br>ただし、全員が同じ目的とは限らない。</p>
+      </div>
+      <div class="hero-bottom"><span>CASE FILE / 001</span><span>CONFIDENTIAL · ONLINE</span></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="section-kicker">PLAYER ACCESS</div>
+        <h2 id="authTitle">ログイン</h2>
+        <p class="muted" id="authDescription">アカウントにログインして調査を再開。</p>
+        <form id="authForm" class="stack-form">
+          <label id="nameField" class="field hidden">プレイヤー名<input id="displayName" type="text" maxlength="16" placeholder="例：探偵A" autocomplete="nickname"></label>
+          <label class="field">メールアドレス<input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label class="field">パスワード<input id="password" type="password" minlength="6" placeholder="6文字以上" autocomplete="current-password" required></label>
+          <button class="button button-primary button-wide" id="authSubmit" type="submit">ログイン <span>↗</span></button>
+        </form>
+        <div class="auth-switch"><span id="switchText">アカウントを持っていない？</span><button id="authSwitch" class="text-button" type="button">新規登録</button></div>
+        <div class="secure-note"><span class="lock-icon">◇</span> PLAYER DATA · CLOUD SYNC ENABLED</div>
+      </div>
+      <div class="auth-footer">SECRET FILE <span>© 2026</span></div>
+    </section>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand sidebar-brand" href="#"><span class="brand-mark">S</span><span>SECRET<span class="brand-muted"> FILE</span></span></a>
+      <div class="side-label">OPERATIONS</div>
+      <button class="nav-item active" data-page="home"><span>⌂</span> ダッシュボード</button>
+      <button class="nav-item" data-page="records"><span>▤</span> プレイヤー記録</button>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar" id="sideAvatar">?</div><div class="mini-profile-text"><strong id="sideName">PLAYER</strong><small>INVESTIGATOR</small></div><button id="logoutButton" class="icon-button" title="ログアウト">↗</button></div>
+        <div class="version">SECRET FILE <span>V1.0.0</span></div>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar"><div><div class="breadcrumb">NETWORK <span>/</span> <b id="pageLabel">DASHBOARD</b></div><div class="topbar-title" id="welcomeTitle">おかえりなさい。</div></div><div class="topbar-right"><span class="online-indicator"><i></i> SYSTEM ONLINE</span><div class="avatar avatar-small" id="topAvatar">?</div></div></header>
+
+      <section id="homePage" class="page-content">
+        <div class="welcome-banner">
+          <div><div class="eyebrow">YOUR NEXT INVESTIGATION AWAITS</div><h1>真実は、まだ<br><em>隠されている。</em></h1><p>仲間と情報を集め、事件の真相を解き明かそう。</p></div>
+          <div class="banner-stamp"><span>SF</span><small>TOP SECRET<br>CASE UNIT</small></div>
+          <div class="banner-grid"></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-label">TOTAL CASES</div><div class="stat-value" id="statGames">0</div><div class="stat-foot">参加した事件</div><span class="stat-icon">▤</span></article>
+          <article class="stat-card"><div class="stat-label">VICTORIES</div><div class="stat-value" id="statWins">0</div><div class="stat-foot">勝利した回数</div><span class="stat-icon">✦</span></article>
+          <article class="stat-card"><div class="stat-label">EXPERIENCE</div><div class="stat-value"><span id="statXp">0</span><small> XP</small></div><div class="stat-foot">調査経験値</div><span class="stat-icon">⌁</span></article>
+          <article class="stat-card"><div class="stat-label">ACHIEVEMENTS</div><div class="stat-value" id="statAchievements">0<small> / 5</small></div><div class="stat-foot">解除した実績</div><span class="stat-icon">◇</span></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel create-panel"><div class="panel-heading"><div><div class="section-kicker">MULTIPLAYER</div><h2>調査を開始する</h2></div><span class="panel-number">01 / PLAY</span></div>
+            <p class="muted">新しいルームを作るか、友達から受け取ったコードで参加。</p>
+            <div class="action-cards"><button id="createRoomButton" class="action-card action-create"><span class="action-symbol">＋</span><strong>ルームを作成</strong><small>CREATE NEW ROOM</small><span class="action-arrow">↗</span></button><div class="action-card join-card"><span class="action-symbol">⌕</span><strong>コードで参加</strong><small>JOIN EXISTING ROOM</small><div class="join-row"><input id="joinCode" maxlength="6" placeholder="CODE" aria-label="参加コード"><button id="joinRoomButton" class="button button-secondary">参加 ↗</button></div></div></div>
+          </section>
+          <section class="panel achievement-panel"><div class="panel-heading"><div><div class="section-kicker">YOUR PROGRESS</div><h2>実績</h2></div><span class="panel-number">02 / RECORD</span></div><div id="achievementList" class="achievement-list"></div></section>
+        </div>
+        <section class="panel recent-panel"><div class="panel-heading"><div><div class="section-kicker">RECENT ACTIVITY</div><h2>最近の調査</h2></div><span class="panel-number">03 / LOG</span></div><div id="recentList" class="recent-list"><div class="empty-state">まだ調査記録がありません。最初の事件に参加しよう。</div></div></section>
+      </section>
+
+      <section id="recordsPage" class="page-content hidden"><div class="page-intro"><div class="section-kicker">INVESTIGATOR PROFILE</div><h1>プレイヤー記録</h1><p class="muted">あなたの調査履歴と成長の記録。</p></div><div class="record-layout"><div class="panel profile-panel"><div class="profile-avatar" id="profileAvatar">?</div><h2 id="profileName">PLAYER</h2><div class="profile-email" id="profileEmail"></div><div class="profile-level">LEVEL <b id="profileLevel">1</b></div><div class="xp-track"><span id="xpBar"></span></div><small id="xpLabel" class="muted">0 / 100 XP</small></div><div class="panel record-detail"><div class="section-kicker">CAREER SUMMARY</div><div class="record-row"><span>総プレイ回数</span><b id="recordGames">0</b></div><div class="record-row"><span>勝利回数</span><b id="recordWins">0</b></div><div class="record-row"><span>勝率</span><b id="recordRate">0%</b></div><div class="record-row"><span>獲得経験値</span><b id="recordXp">0 XP</b></div><div class="record-row"><span>解除した実績</span><b id="recordAch">0 / 5</b></div></div></div></section>
+
+      <section id="roomPage" class="page-content hidden"><div class="room-top"><button id="backHomeButton" class="text-button">← ダッシュボードへ戻る</button><span class="room-status"><i></i> ROOM ACTIVE</span></div><div class="room-layout"><section class="panel room-main"><div class="section-kicker">MULTIPLAYER LOBBY</div><div class="room-title-row"><div><h1 id="roomTitle">調査ルーム</h1><p class="muted">参加コードを友達に共有しよう。</p></div><div class="room-code-box"><small>ROOM CODE</small><strong id="roomCodeDisplay">------</strong><button id="copyCodeButton" class="text-button">コピー</button></div></div><div class="lobby-divider"></div><div class="panel-heading"><h2>参加プレイヤー <span id="memberCount" class="count-pill">0</span></h2><span class="panel-number">PLAYERS</span></div><div id="memberList" class="member-list"></div><div class="lobby-actions"><div class="muted" id="lobbyHint">ホストがゲームを開始できます。</div><button id="startGameButton" class="button button-primary">調査を開始する ↗</button></div></section><aside class="panel room-side"><div class="section-kicker">CASE BRIEFING</div><div class="case-cover"><div class="case-file-mark">SF / 001</div><div class="case-redacted">CLASSIFIED<br>CASE FILE</div><div class="case-cover-bottom">THE VANISHING<br>OF ROOM 13</div></div><h3>消えた第13号室</h3><p class="muted">閉鎖された研究施設で、ある重要な記録が消失した。残された証言と断片的な記録から真相を探れ。</p><div class="briefing-meta"><span>PLAYERS</span><b>3–6</b></div><div class="briefing-meta"><span>EST. TIME</span><b>10–15 MIN</b></div><div class="briefing-meta"><span>MODE</span><b>CO-OP / SECRET</b></div></aside></div></section>
+
+      <section id="gamePage" class="page-content hidden"><div class="game-header"><div><div class="section-kicker">CASE 001 · THE VANISHING OF ROOM 13</div><h1 id="gamePhaseTitle">調査開始</h1><p id="gamePhaseDesc" class="muted">手掛かりを確認し、仲間と情報を共有しよう。</p></div><div class="phase-indicator"><span id="phaseNumber">PHASE 01</span><div class="phase-bars"><i class="active"></i><i></i><i></i><i></i></div></div></div><div class="game-layout"><section class="panel clue-panel"><div class="panel-heading"><div><div class="section-kicker">YOUR CLASSIFIED DATA</div><h2>あなたの情報カード</h2></div><span class="classified-tag">PERSONAL</span></div><div id="privateCard" class="private-card"><div class="card-topline">PERSONAL INTEL / 01</div><div class="card-title">情報を準備中...</div><p>ゲームが開始されると、あなた専用の情報が表示されます。</p></div><div class="panel-heading public-heading"><div><div class="section-kicker">SHARED EVIDENCE</div><h2>公開された手掛かり</h2></div></div><div id="publicClues" class="public-clues"></div></section><aside class="panel game-side"><div class="section-kicker">YOUR OBJECTIVE</div><div id="objectiveCard" class="objective-card"><span>MISSION / 01</span><h3>事件の真相を解明せよ</h3><p>全員で情報を共有し、最終的な答えを導き出そう。</p></div><div class="game-player-list"><div class="section-kicker">INVESTIGATORS</div><div id="gameMemberList"></div></div><div id="gameControls" class="game-controls"></div></aside></div></section>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

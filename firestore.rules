@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isRoomHost(roomId) {
+      return signedIn() && get(/databases/$(database)/documents/rooms/$(roomId)).data.hostUid == request.auth.uid;
+    }
+    function isRoomMember(roomId) {
+      return signedIn() && exists(/databases/$(database)/documents/rooms/$(roomId)/members/$(request.auth.uid));
+    }
+
+    match /profiles/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow update: if signedIn() && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    match /rooms/{roomId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.hostUid == request.auth.uid;
+      allow update: if signedIn() && resource.data.hostUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.hostUid == request.auth.uid;
+
+      match /members/{uid} {
+        allow read: if signedIn() && isRoomMember(roomId);
+        allow create: if signedIn() && request.auth.uid == uid;
+        allow update: if signedIn() && request.auth.uid == uid;
+        allow delete: if signedIn() && (request.auth.uid == uid || isRoomHost(roomId));
+      }
+
+      // Private cards: each player can read only their own document.
+      // In this prototype the host writes and therefore knows the assigned cards.
+      match /secrets/{uid} {
+        allow read: if signedIn() && request.auth.uid == uid;
+        allow create, update: if isRoomHost(roomId);
+        allow delete: if isRoomHost(roomId);
+      }
+
+      match /game/{gameDoc} {
+        allow read: if signedIn() && isRoomMember(roomId);
+        allow create, update: if isRoomHost(roomId);
+        allow delete: if isRoomHost(roomId);
+
+        match /votes/{uid} {
+          allow read: if signedIn() && isRoomMember(roomId);
+          allow create, update: if signedIn() && request.auth.uid == uid && isRoomMember(roomId);
+          allow delete: if isRoomHost(roomId);
+        }
+      }
+
+      match /admin/{docId} {
+        allow read, write: if isRoomHost(roomId);
+      }
+    }
+  }
+}
