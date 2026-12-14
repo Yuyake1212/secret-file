@@ -22,3 +22,15 @@
 
 /* V2.1.0: clearer phase actions and reliable readiness feedback */
 .action-panel{margin:0 0 14px;padding:20px 22px;border-color:#39485c;background:linear-gradient(120deg,#151f2c,#111821)}.action-panel h2{font-size:16px;margin:5px 0 10px}.phase-guide{font-size:13px;line-height:1.8;color:#d0d8e4;margin:5px 0 14px}.ready-actions{display:flex;gap:9px;flex-wrap:wrap}.ready-actions .button{min-width:230px}.ready-panel .button:disabled{opacity:.55;cursor:not-allowed}.game-controls .action-label{margin-top:12px}.game-controls .button{max-width:420px}.game-controls .game-select,.game-controls .game-textarea{max-width:700px}@media(max-width:700px){.ready-actions{display:grid}.ready-actions .button{width:100%;min-width:0}.action-panel{padding:16px}}
+
+/* V2.2.0: play modes and CPU investigators */
+.mode-picker{display:block;max-width:420px;margin:18px 0 14px;color:#aeb9c8;font-size:11px}
+.mode-picker .game-select{display:block;margin-top:7px}
+.solo-card{background:linear-gradient(140deg,#1d3440,#17232f 70%);border-color:#3b6270}
+.solo-card .action-symbol,.solo-card .action-arrow{color:#8bd4d4}
+.cpu-lobby-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px;background:#111b27;border:1px solid #2d3d50;border-radius:6px;margin:12px 0 20px}
+.cpu-lobby-controls strong{font-size:12px}.cpu-lobby-controls .muted{font-size:10px;margin:5px 0 0}
+.cpu-add-row{display:flex;align-items:center;gap:8px;min-width:240px}.cpu-add-row .game-select{margin:0;min-width:110px}
+.cpu-tag{font:8px var(--mono);color:#8bd4d4;border:1px solid #38606a;padding:4px 6px;border-radius:3px;white-space:nowrap}
+.cpu-remove{font-size:10px}.game-mode-label{display:block;font:9px var(--mono);color:#8bd4d4;margin-bottom:5px}
+@media(max-width:700px){.cpu-lobby-controls{align-items:stretch;flex-direction:column}.cpu-add-row{min-width:0}.cpu-add-row .button{white-space:nowrap}.mode-picker{max-width:none}}
