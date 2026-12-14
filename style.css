@@ -16,3 +16,6 @@
 .true-answer{margin:14px 0;padding:16px;border:1px solid rgba(214,91,101,.35);border-radius:10px;background:rgba(120,35,48,.12)}
 .true-answer p{font-size:13px;line-height:1.7;color:#cbd3df}
 .game-controls .button{margin-top:9px}
+
+/* V2.0 cooperative secret-role game */
+.ready-panel{margin:0 0 15px;padding:18px 21px;border-color:#42546a;background:linear-gradient(110deg,#151f2d,#191a24)}.ready-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.ready-head strong{display:block;margin-top:5px;font-size:14px}.ready-head>b{font:12px var(--mono);color:var(--cyan)}.ready-track{height:7px;background:#263344;border-radius:9px;overflow:hidden;margin:13px 0 8px}.ready-track span{display:block;height:100%;width:0;background:var(--green);transition:width .25s}.ready-panel .muted{margin:6px 0 12px;font-size:11px}.ready-panel .button{min-width:min(100%,270px)}
