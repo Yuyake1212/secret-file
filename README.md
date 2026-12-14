@@ -26,3 +26,33 @@ A dark, classified-case themed multiplayer mystery game prototype.
 
 ## Firebase notes
 The Firebase web config is not a service-account secret, but Firestore Security Rules are essential. Never commit service-account JSON, private keys, passwords, or admin credentials to GitHub.
+
+
+## Automatic inactive-room cleanup
+
+The Cloud Functions in `functions/` refresh a room's `updatedAt` whenever its
+members, private cards, game state, votes, or admin data change. A scheduled
+job runs once per day and recursively deletes rooms that have had no activity
+for at least 24 hours. This also removes their subcollections; deleting only a
+room document would leave those documents behind.
+
+Deployment requires the Firebase project to use the **Blaze (pay as you go)**
+plan because scheduled Cloud Functions use Cloud Scheduler. Charges depend on
+actual usage; review the Firebase pricing page and set a budget alert before
+enabling billing.
+
+From a terminal or Google Cloud Shell, in the repository root:
+
+```bash
+npm install -g firebase-tools
+firebase login
+firebase use secret-file-dbe2d
+cd functions
+npm install
+cd ..
+firebase deploy --only functions
+```
+
+The first deployment may ask to enable Cloud Functions, Cloud Build, Artifact
+Registry, and Cloud Scheduler APIs. Approve only after reviewing the billing
+requirements. Do not upload service-account keys to this repository.
