@@ -3,3 +3,16 @@
 
 /* Ver.1.1 usability and tab navigation */
 .active-room-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:16px 0;padding:18px 22px;border-color:#70404a;background:linear-gradient(110deg,#211a24,#101a27)}.active-room-panel h2{margin:5px 0}.active-room-panel .muted{margin:3px 0 0}.game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:6px;background:#0d141e;border:1px solid var(--line);border-radius:7px}.game-tab{border:1px solid transparent;background:transparent;color:#8996a8;padding:11px 18px;border-radius:5px;font-size:12px;font-weight:700;transition:.2s}.game-tab:hover{color:#fff;background:#192330;border-color:#344256}.game-tab.active{color:#fff;background:#3a2029;border-color:#75434a;box-shadow:inset 0 -2px var(--red2)}.game-layout>.hidden{display:none!important}.game-tabs button:focus-visible,.button:focus-visible,.nav-item:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}@media(max-width:700px){.active-room-panel{align-items:stretch;flex-direction:column;padding:16px}.active-room-panel .button{width:100%}.game-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.game-tab{padding:10px 5px;font-size:10px}}
+
+
+/* V1.2.0 cooperative investigation UI */
+.evidence-meta{font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#d65b65);margin-bottom:7px}
+.action-label{display:block;font-size:12px;color:#aeb7c7;margin:14px 0 7px}
+.game-select,.game-textarea{width:100%;background:#101722;color:#e8edf5;border:1px solid #344052;border-radius:8px;padding:11px;font:inherit;margin:5px 0 10px}
+.game-textarea{min-height:92px;resize:vertical}
+.theory-board{margin-top:18px;padding-top:16px;border-top:1px solid rgba(150,165,185,.2)}
+.theory-item{padding:12px;margin-top:8px;border:1px solid rgba(150,165,185,.18);border-radius:8px;background:rgba(20,29,42,.55)}
+.theory-item p{margin:7px 0 0;color:#c2cad6;line-height:1.7;font-size:13px}
+.true-answer{margin:14px 0;padding:16px;border:1px solid rgba(214,91,101,.35);border-radius:10px;background:rgba(120,35,48,.12)}
+.true-answer p{font-size:13px;line-height:1.7;color:#cbd3df}
+.game-controls .button{margin-top:9px}
